@@ -1,0 +1,63 @@
+MemoScribe - turns voice recordings into transcripts with speaker labels and notes.
+Free, and it runs entirely on your Mac. Your recordings never get uploaded.
+Made by Dwight.
+
+NEEDS: a Mac with Apple Silicon (M1, M2, M3, M4...), macOS 13 or newer, about 3.5 GB free space.
+
+FIRST TIME OPENING IT
+1. Drag MemoScribe into your Applications folder.
+2. Double-click it. macOS will say it "can't be opened" or "can't verify the developer"
+   because Dwight isn't a paid Apple developer. That's normal. Click Done (or Cancel), NOT "Move to Trash".
+3. Open System Settings > Privacy & Security, scroll down, and click "Open Anyway" next to MemoScribe.
+   Enter your Mac password, then click "Open Anyway" again.
+   (On older macOS you can instead right-click MemoScribe > Open > Open.)
+   You only have to do this once.
+4. Click "Set Up". It downloads the free AI models one time (about 2.7 GB with notes,
+   or about 610 MB without notes). Keep the Mac awake and online until it finishes.
+
+USING IT
+- Drag audio files (m4a, mp3, wav, and so on) onto the window, or click Choose Files.
+- Or click "Scan Voice Memos" to do all your new Voice Memos recordings.
+  The first time, it asks for Full Disk Access (macOS keeps Voice Memos private):
+  System Settings > Privacy & Security > Full Disk Access > turn on MemoScribe, then quit and reopen it.
+  You only need to give Full Disk Access once. It stays on after MemoScribe updates itself.
+  If you'd rather not, you can drag a recording out of the Voice Memos app onto MemoScribe instead.
+- Results are saved in Documents > MemoScribe as Markdown files. Click one in the sidebar to read it,
+  and use the Copy button to paste it anywhere.
+- Settings (MemoScribe menu > Settings): speech model size, number of speakers, notes on/off, language.
+
+UPDATES
+- MemoScribe updates itself. It checks once a day, and you can check any time with
+  MemoScribe menu > Check for Updates... One click installs the new version and reopens it.
+  Your models, transcripts and settings are kept, so you never have to set it up again
+  and you don't have to do the "Open Anyway" step again.
+  Full Disk Access also stays on after updates, so you don't have to turn it on again.
+- This works best when MemoScribe is in your Applications folder (step 1 above).
+
+CONNECT TO AI (optional)
+MemoScribe can let an AI app read your memos: transcripts, notes, to-dos, what each speaker said,
+and search. It all stays on your Mac. Open MemoScribe menu > Settings > Connect to AI.
+- MCP (Claude Desktop, ChatGPT desktop, Cursor, Grok Bot and others): click "Copy MCP config",
+  paste it into that app's MCP servers settings, and restart that app. Then ask it things like
+  "what was my latest memo about?" or "what did Speaker 2 say in the bake sale memo?".
+- Web API (for programs): turn on "the local web API", then use the API URL and API key shown there.
+  Send the key as a header, for example:
+  curl -H "Authorization: Bearer YOUR_KEY" http://127.0.0.1:8765/api/memos/latest
+  The API is off until you turn it on, only works on this Mac, and "New key" cancels the old key.
+
+FINDING MEMOS AND NAMING SPEAKERS
+- Use the search bar at the top of the recordings list (or Cmd+F). It searches what was said,
+  the notes, and speaker names, and understands meaning, so "meeting with josh" can find a memo
+  called "Recording 2". Click a result to open it at the matching spot.
+- To give a speaker a name, click the speaker's label (with the pencil) above the transcript
+  and type the name. The saved file and the AI connection use the new name too.
+- Each memo shows its waveform with play, pause, and skip buttons, if the recording was
+  transcribed with this version or newer.
+- The gear button at the bottom of the list (or in the toolbar) opens Settings. Cmd+, works too.
+
+GOOD TO KNOW
+- Speakers are called Speaker 1, Speaker 2... in the order they first talk. It doesn't know names.
+- If it guesses the wrong number of people, set "Number of speakers" in Settings and run it again.
+- Speaker labels get mixed up when people talk over each other.
+- To remove everything: delete MemoScribe from Applications and the folder
+  ~/Library/Application Support/MemoScribe (that's where the models are).

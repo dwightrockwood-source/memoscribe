@@ -1,0 +1,43 @@
+# macOS
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Icon?
+
+# Xcode / Swift
+build/
+DerivedData/
+.build/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+*.xcuserstate
+.swiftpm/
+
+# Build output
+*.app/
+*.dSYM/
+*.dmg
+*.zip
+*.pkg
+
+# Models and downloaded dependencies (never commit large binaries)
+*.bin
+*.onnx
+*.gguf
+models/
+deps/
+whisper.cpp/
+sherpa-onnx*/
+sparkle/
+
+# Signing material and secrets (never commit)
+signing/
+*.p12
+*.cer
+*.pem
+*.key
+*.keychain
+*.keychain-db
+sparkle_private_key*
+*.env
